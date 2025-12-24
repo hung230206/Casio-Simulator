@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Calculator</title>
+</head>
+<body>
+    <header id="menu">≡</header>
+    <article id="main">
+        <input type="text" id="nhap" readonly>
+        <br>
+        <div id="calculator">
+            <input type="button" value="%" class="number"  onclick="append('%')">
+            <input type="button" value="CE" class="number" onclick="clearAll('CE')">
+            <input type="button" value="C" class="number" onclick="clearAll('C')">
+            <input type="button" value="⌫" class="number" onclick="clearChar('⌫')">
+            <br>
+            <input type="button" value="1/x" class="number">
+            <input type="button" value="x²" class="number">
+            <input type="button" value="√" class="number">
+            <input type="button" value="÷" class="number"  onclick="append('÷')">
+            <br>
+            <input type="button" value="7" class="number" onclick="append('7')">
+            <input type="button" value="8" class="number" onclick="append('8')">
+            <input type="button" value="9" class="number" onclick="append('9')">
+            <input type="button" value="*" class="number"  onclick="append('*')">
+            <br>
+            <input type="button" value="4" class="number" onclick="append('4')">
+            <input type="button" value="5" class="number" onclick="append('5')">
+            <input type="button" value="6" class="number" onclick="append('6')">
+            <input type="button" value="-" class="number"  onclick="append('-')">
+            <br>
+            <input type="button" value="1" class="number" onclick="append('1')">
+            <input type="button" value="2" class="number" onclick="append('2')">
+            <input type="button" value="3" class="number" onclick="append('3')">
+            <input type="button" value="+" class="number"  onclick="append('+')">
+            <br>
+            <input type="button" value="±" class="number" onclick="negative()" >
+            <input type="button" value="0" class="number" onclick="append('0')">
+            <input type="button" value="." class="number" onclick="append('.')">
+            <input type="button" value="=" class="number" onclick="result('=')">
+        </div>
+    </article>
+    <script>
+        const character = document.getElementById("nhap");
+        function append(value) {
+            if(character.value == " " && value == 0) character.value = 0;
+            else if(character.value == 0 && value == 0) character.value = 0;
+            else{
+                if(character.value == 0) character.value = " ";
+                character.value += value;
+            }
+        }
+        function clearAll(value){
+            character.value = " ";
+        }
+        function result(value){
+            
+        }
+        function clearChar(value){
+            character.value = character.value.slice(0, -1);
+        }
+        function negative(value){
+            if(character.value == 0) return;
+            character.value = String(-Number(character.value));
+        }
+    </script>
+</body>
+</html>
