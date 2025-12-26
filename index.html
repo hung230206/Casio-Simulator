@@ -9,34 +9,37 @@
 <body>
     <header id="menu">≡</header>
     <article id="main">
-        <input type="text" id="nhap" readonly>
+        <div id="khungnhap">
+            <input type="text" placeholder="0" id="nhap" readonly>
+            <span id="kq"></span>
+        </div>
         <br>
         <div id="calculator">
             <input type="button" value="%" class="number"  onclick="append('%')">
             <input type="button" value="CE" class="number" onclick="clearAll('CE')">
             <input type="button" value="C" class="number" onclick="clearAll('C')">
             <input type="button" value="⌫" class="number" onclick="clearChar('⌫')">
-            <br>
+            
             <input type="button" value="1/x" class="number">
             <input type="button" value="x²" class="number">
             <input type="button" value="√" class="number">
             <input type="button" value="÷" class="number"  onclick="append('÷')">
-            <br>
+            
             <input type="button" value="7" class="number" onclick="append('7')">
             <input type="button" value="8" class="number" onclick="append('8')">
             <input type="button" value="9" class="number" onclick="append('9')">
             <input type="button" value="*" class="number"  onclick="append('*')">
-            <br>
+            
             <input type="button" value="4" class="number" onclick="append('4')">
             <input type="button" value="5" class="number" onclick="append('5')">
             <input type="button" value="6" class="number" onclick="append('6')">
             <input type="button" value="-" class="number"  onclick="append('-')">
-            <br>
+            
             <input type="button" value="1" class="number" onclick="append('1')">
             <input type="button" value="2" class="number" onclick="append('2')">
             <input type="button" value="3" class="number" onclick="append('3')">
             <input type="button" value="+" class="number"  onclick="append('+')">
-            <br>
+            
             <input type="button" value="±" class="number" onclick="negative()" >
             <input type="button" value="0" class="number" onclick="append('0')">
             <input type="button" value="." class="number" onclick="append('.')">
@@ -45,23 +48,72 @@
     </article>
     <script>
         const character = document.getElementById("nhap");
+        const kqSpan = document.getElementById("kq");
         function append(value) {
-            if(character.value == " " && value == 0) character.value = 0;
-            else if(character.value == 0 && value == 0) character.value = 0;
+            if(character.value == " " && (value == '.' || value == '+' || value == '-' || value == '*' || value == '÷')) character.value = " ";
+            else if (character.value == " " && value == '0') character.value += value; 
+            
+            else if(character.value == '0' && value == '0') character.value = '0';
+            else if(character.value == '0' && value == '.') character.value += value;
+
+            else if((character.value == '.' ||
+                     character.value == '+' || 
+                     character.value == '-' || 
+                     character.value == '*' || 
+                     character.value == '÷') 
+                     && 
+                    (value == '.' || 
+                     value == '+' || 
+                     value == '-' || 
+                     value == '*' || 
+                     value == '÷')) 
+                     character.value = " ";
+            
+            else if(character.value != '.' && character.value.slice(-1) == '.' && (value == '.' || value == '+' || value == '-' || value == '*' || value == '÷')) character.value = character.value;
+            else if(character.value != '+' && character.value.slice(-1) == '+' && (value == '.' || value == '+' || value == '-' || value == '*' || value == '÷')) character.value = character.value;
+            else if(character.value != '-' && character.value.slice(-1) == '-' && (value == '.' || value == '+' || value == '-' || value == '*' || value == '÷')) character.value = character.value;
+            else if(character.value != '*' && character.value.slice(-1) == '*' && (value == '.' || value == '+' || value == '-' || value == '*' || value == '÷')) character.value = character.value;
+            else if(character.value != '÷' && character.value.slice(-1) == '÷' && (value == '.' || value == '+' || value == '-' || value == '*' || value == '÷')) character.value = character.value;
+            
             else{
-                if(character.value == 0) character.value = " ";
+                if(character.value == '0') character.value = " ";
                 character.value += value;
+                provisional_result();
             }
         }
-        function clearAll(value){
-            character.value = " ";
+
+        function provisional_result() {
+            try {
+                let exp = character.value.replace(/÷/g, "/");
+                let result = eval(exp);
+                kqSpan.textContent = result;
+            } catch {
+                kqSpan.textContent = "";
+            }
         }
+
         function result(value){
-            
+            try {
+                let exp = character.value.replace(/÷/g, "/");
+                let result = eval(exp);
+
+                character.value = result;
+                kqSpan.textContent = "";
+            } catch {
+                character.value = "0";
+                kqSpan.textContent = "";
+            }
         }
+
+        function clearAll(value){
+            character.value = "0";
+            kqSpan.innerText = "";
+        }
+        
         function clearChar(value){
-            character.value = character.value.slice(0, -1);
+            character.value = character.value.slice(0, -1); 
         }
+
         function negative(value){
             if(character.value == 0) return;
             character.value = String(-Number(character.value));
